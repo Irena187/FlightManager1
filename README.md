@@ -1,88 +1,136 @@
 Flight Manager
+A web application for managing flights and passenger reservations, built with ASP.NET Core Razor Pages and Entity Framework Core.
+
+Table of Contents
+Overview
+Technologies
+Project Structure
+Features
+Getting Started
+Validation Rules
 
 Overview
---------
-Flight Manager is a web application built with ASP.NET Core Razor Pages for managing flights and passengers. 
-It allows administrators to create, edit, view, and delete flights, as well as add passengers while ensuring seat availability.  
+Flight Manager is a system that allows users to browse flights and make reservations without requiring authentication.
+Passengers can book tickets for available flights, while administrators manage flights and passengers.
 
-The system includes data validation for all entities to prevent invalid inputs and overbooking.
+The system ensures that reservations are only made if there are available seats and sends a confirmation email upon successful booking.
+
+Technologies
+ASP.NET Core Razor Pages
+Entity Framework Core
+ASP.NET Core Identity
+SQL Server (LocalDB)
+Bootstrap 5
+
+Project Structure
+FlightManager/
+├── FlightManager.Data/        # Data layer - models, DbContext, migrations
+│   ├── Models/
+│   │   ├── Flight.cs
+│   │   ├── Passenger.cs
+│   │   └── Userr.cs
+│   └── FlightDbContext.cs
+│
+├── FlightManager.Pages/       # Presentation layer - Razor Pages
+│   ├── Pages_Flight/
+│   │   ├── Index.cshtml
+│   │   ├── Create.cshtml
+│   │   ├── Edit.cshtml
+│   │   ├── Details.cshtml
+│   │   └── Delete.cshtml
+│   │
+│   ├── Pages_Passenger/
+│   │   ├── Index.cshtml
+│   │   ├── Create.cshtml
+│   │   ├── Edit.cshtml
+│   │   ├── Details.cshtml
+│   │   └── Delete.cshtml
+│   │
+│   └── Pages_User/
+│       ├── Index.cshtml
+│       ├── Create.cshtml
+│       ├── Edit.cshtml
+│       ├── Details.cshtml
+│       └── Delete.cshtml
+│
+└── wwwroot/                  # Static files (CSS, JS)
 
 Features
---------
-Flight Management
-- Add, edit, view, and delete flights.
-- Track departure and arrival locations, times, aircraft type, aircraft ID, pilot, and available seats.
-- Automatic seat availability check before booking passengers.
 
-Passenger Management
-- Add passengers to a flight.
-- Validate passenger data:  
-  - First name, middle name, last name, nationality  
-  - National ID (EGN, exactly 10 digits)  
-  - Phone number (Bulgarian format)  
-  - Ticket class (Economy or Business)  
-- Prevent overbooking by checking flight capacity.
+Flight Management (Admin only)
+- Full CRUD operations for flights
+- Each flight contains:
+  - Departure and arrival locations
+  - Departure and arrival time
+  - Aircraft type and ID
+  - Pilot name
+  - Available economy and business seats
 
-Validation & Data Safety
-- Flight departure and arrival times must be valid (arrival after departure).  
-- Seats cannot go below zero.  
-- Ticket classes restricted to “Economy” or “Business”.
+Passenger Reservations
+- Users can book a flight without logging in
+- Each passenger selects a flight and ticket class (Economy or Business)
+- The system checks seat availability before confirming reservation
+- Seats are automatically reduced after successful booking
+- Confirmation email is sent after successful reservation
 
-Database
---------
-- Flight table:
-  - Id, DepartureLocation, ArrivalLocation
-  - DepartureTime, ArrivalTime
-  - AircraftType, AircraftId
-  - PilotName
-  - AvailableEconomySeats, AvailableBusinessSeats
+User Management (Admin only)
+- Manage system users
+- Extended Identity user with additional fields:
+  - First name, last name
+  - National ID (EGN)
+  - Address
 
-- Passenger table:
-  - Id, FirstName, MiddleName, LastName
-  - NationalId, PhoneNumber, Nationality
-  - TicketClass, FlightId (foreign key)
+Access Control
+- Admin pages are protected with role-based authorization
+- Passenger reservation is accessible without authentication
 
-Technologies Used
------------------
-- ASP.NET Core Razor Pages
-- Entity Framework Core (Code First)
-- C# 12
-- Bootstrap 5 (for styling)
-- Data Annotations for validation
+Getting Started
+
+Prerequisites
+.NET SDK
+SQL Server LocalDB
+Visual Studio
 
 Installation
-------------
-1. Clone the repository:
-   git clone https://github.com/yourusername/FlightManager.git
 
-2. Open in Visual Studio 2022 or later.
+Clone the repository:
+git clone https://github.com/Irena187/FlightManager1.git
 
-3. Restore NuGet packages:
-   dotnet restore
+Open the project in Visual Studio
 
-4. Update the database:
-   dotnet ef database update
+Restore packages:
+dotnet restore
 
-5. Run the project:
-   dotnet run
+Apply database migrations:
+dotnet ef database update
 
-6. Open in your browser:
-   https://localhost:5001
+Run the application:
+dotnet run
 
-Usage
------
-- Navigate to Flights to manage flights.
-- Navigate to Passengers to add passengers to flights.
-- Seat availability is automatically enforced.
-- Admin authorization is required to create or edit flights.
+Open your browser at:
+https://localhost:5001
+
+Validation Rules
+
+Flight Validation
+- All fields are required
+- Arrival time must be after departure time
+- Seats must be within valid ranges:
+  - Economy: 0–1000
+  - Business: 0–500
+
+Passenger Validation
+- First, middle and last name are required
+- National ID (EGN) must be exactly 10 digits
+- Phone number must be in valid Bulgarian format
+- Ticket class must be either "Economy" or "Business"
+
+Reservation Rules
+- A passenger cannot be added if there are no available seats
+- Available seats decrease after each reservation
+- Overbooking is not allowed
 
 Notes
------
-- Make sure FlightDbContext connection string in appsettings.json is correctly set for your local SQL Server or SQLite database.
-- Validation is applied both on the frontend and backend for secure data integrity.
-
-Future Improvements
--------------------
-- Implement email notifications for new bookings.
-- Add passenger check-in and boarding management.
-- Generate reports for flight occupancy and passenger lists.
+- The system works without requiring user login for reservations
+- Email confirmation is sent after successful booking
+- Data validation is applied both on client and server side
