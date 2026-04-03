@@ -1,10 +1,132 @@
 ﻿@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    .home {
+        font-family: 'DM Sans', sans-serif;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .home-title {
+        font-size: 42px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 10px;
+    }
+
+    .home-subtitle {
+        font-size: 16px;
+        color: #6b7280;
+        margin-bottom: 40px;
+    }
+
+    .home-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .home-btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        color: #374151;
+        transition: all .15s;
+    }
+
+        .home-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+            text-decoration: none;
+        }
+
+    .home-btn-primary {
+        background: #111827;
+        color: #fff;
+        border: none;
+    }
+
+        .home-btn-primary:hover {
+            background: #000;
+            color: #fff;
+        }
+
+    .home-cards {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+    }
+
+    .home-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: left;
+        background: #fff;
+        transition: transform .1s, box-shadow .1s;
+    }
+
+        .home-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+
+    .home-card-title {
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #111827;
+    }
+
+    .home-card-text {
+        font-size: 13px;
+        color: #6b7280;
+    }
+</style>
+
+<div class="home">
+
+    <div class="home-title">✈️ Flight Manager</div>
+    <div class="home-subtitle">
+        Manage flights, users, and reservations easily
+    </div>
+
+    <div class="home-actions">
+        <a asp-page="/Flight/Index" class="home-btn home-btn-primary">View Flights</a>
+        <a asp-page="/User/Index" class="home-btn">Manage Users</a>
+    </div>
+
+    <div class="home-cards">
+        <div class="home-card">
+            <div class="home-card-title">Flights</div>
+            <div class="home-card-text">
+                Create and manage flight schedules, aircraft, and pilots.
+            </div>
+        </div>
+
+        <div class="home-card">
+            <div class="home-card-title">Users</div>
+            <div class="home-card-text">
+                Manage registered users and their personal data.
+            </div>
+        </div>
+
+        <div class="home-card">
+            <div class="home-card-title">Reservations</div>
+            <div class="home-card-text">
+                Track bookings and send confirmations via email.
+            </div>
+        </div>
+    </div>
+
 </div>

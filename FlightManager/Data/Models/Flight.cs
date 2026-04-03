@@ -1,9 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
-/// <summary>
-///The Flight class represents a flight model containing information such as locations, times, aircraft, pilot, and available seats.
-///It uses data validation (Data Annotations) to ensure required fields are filled in and values stay within valid ranges.
-/// </summary>
-public partial class Flight
+
+public partial class Flight : IValidatableObject
 {
     public int Id { get; set; }
 
@@ -38,4 +35,31 @@ public partial class Flight
 
     [Range(0, 500)]
     public int? AvailableBusinessSeats { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (DepartureTime.HasValue && ArrivalTime.HasValue)
+        {
+            if (ArrivalTime <= DepartureTime)
+            {
+                yield return new ValidationResult(
+                    "Arrival time must be after departure time.",
+                    new[] { nameof(ArrivalTime) }
+                );
+            }
+        }
+    }
+    public bool HasAvailableSeats(int requestedSeats, string seatType)
+    {
+        if (seatType == "Economy")
+        {
+            return AvailableEconomySeats >= requestedSeats;
+        }
+        else if (seatType == "Business")
+        {
+            return AvailableBusinessSeats >= requestedSeats;
+        }
+
+        return false;
+    }
 }
