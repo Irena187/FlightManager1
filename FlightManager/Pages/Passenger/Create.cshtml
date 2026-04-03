@@ -1,0 +1,291 @@
+@page
+@model FlightManager.Pages_Passenger.CreateModel
+@{
+    ViewData["Title"] = "Create Passenger";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+
+    .fm-page {
+        font-family: 'DM Sans', sans-serif;
+        padding: 1.5rem 0;
+        max-width: 560px;
+    }
+
+    .fm-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.75rem;
+    }
+
+    .fm-title {
+        font-size: 22px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1a1a1a;
+    }
+
+        .fm-title svg {
+            opacity: .55;
+        }
+
+    .fm-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: #6b7280;
+        text-decoration: none;
+        transition: color .12s;
+    }
+
+        .fm-back:hover {
+            color: #111827;
+            text-decoration: none;
+        }
+
+    .fm-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 1.5rem;
+    }
+
+    .fm-section-label {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        color: #9ca3af;
+        margin: 1.25rem 0 .75rem;
+    }
+
+        .fm-section-label:first-child {
+            margin-top: 0;
+        }
+
+    .fm-divider {
+        border: none;
+        border-top: 1px solid #f3f4f6;
+        margin: 1.25rem 0;
+    }
+
+    .fm-row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+    }
+
+    .fm-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .fm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 14px;
+    }
+
+        .fm-field:last-child {
+            margin-bottom: 0;
+        }
+
+    .fm-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #374151;
+    }
+
+    .fm-input {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        padding: 8px 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        color: #111827;
+        background: #fff;
+        transition: border-color .15s, box-shadow .15s;
+        outline: none;
+        width: 100%;
+    }
+
+        .fm-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.1);
+        }
+
+    .fm-input-mono {
+        font-family: 'DM Mono', monospace;
+        font-size: 12px;
+    }
+
+    .fm-select {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 13px;
+        padding: 8px 11px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        color: #111827;
+        background: #fff;
+        outline: none;
+        width: 100%;
+        cursor: pointer;
+        transition: border-color .15s, box-shadow .15s;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 30px;
+    }
+
+        .fm-select:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,.1);
+        }
+
+    .fm-error {
+        font-size: 11px;
+        color: #dc2626;
+        margin-top: 2px;
+    }
+
+    .fm-validation-summary {
+        background: #FCEBEB;
+        border: 1px solid #F09595;
+        border-radius: 8px;
+        padding: .75rem 1rem;
+        font-size: 13px;
+        color: #A32D2D;
+        margin-bottom: 1.25rem;
+    }
+
+    .fm-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #f3f4f6;
+    }
+
+    .fm-btn-submit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 500;
+        padding: 9px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #4f46e5;
+        color: #fff;
+        cursor: pointer;
+        transition: background .15s;
+    }
+
+        .fm-btn-submit:hover {
+            background: #4338ca;
+        }
+</style>
+
+<div class="fm-page">
+    <div class="fm-topbar">
+        <div class="fm-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+            </svg>
+            New Passenger
+        </div>
+        <a asp-page="Index" class="fm-back">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+            Back to list
+        </a>
+    </div>
+
+    <div class="fm-card">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="fm-validation-summary text-danger"></div>
+
+            <div class="fm-section-label">Full Name</div>
+            <div class="fm-row-3">
+                <div class="fm-field">
+                    <label asp-for="Passenger.FirstName" class="fm-label"></label>
+                    <input asp-for="Passenger.FirstName" class="fm-input" placeholder="e.g. John" />
+                    <span asp-validation-for="Passenger.FirstName" class="fm-error"></span>
+                </div>
+                <div class="fm-field">
+                    <label asp-for="Passenger.MiddleName" class="fm-label"></label>
+                    <input asp-for="Passenger.MiddleName" class="fm-input" placeholder="e.g. Michael" />
+                    <span asp-validation-for="Passenger.MiddleName" class="fm-error"></span>
+                </div>
+                <div class="fm-field">
+                    <label asp-for="Passenger.LastName" class="fm-label"></label>
+                    <input asp-for="Passenger.LastName" class="fm-input" placeholder="e.g. Smith" />
+                    <span asp-validation-for="Passenger.LastName" class="fm-error"></span>
+                </div>
+            </div>
+
+            <hr class="fm-divider" />
+            <div class="fm-section-label">Identity</div>
+            <div class="fm-row-2">
+                <div class="fm-field">
+                    <label asp-for="Passenger.NationalId" class="fm-label"></label>
+                    <input asp-for="Passenger.NationalId" class="fm-input fm-input-mono" placeholder="10 digits" maxlength="10" />
+                    <span asp-validation-for="Passenger.NationalId" class="fm-error"></span>
+                </div>
+                <div class="fm-field">
+                    <label asp-for="Passenger.Nationality" class="fm-label"></label>
+                    <input asp-for="Passenger.Nationality" class="fm-input" placeholder="e.g. Bulgarian" />
+                    <span asp-validation-for="Passenger.Nationality" class="fm-error"></span>
+                </div>
+            </div>
+
+            <hr class="fm-divider" />
+            <div class="fm-section-label">Contact & Ticket</div>
+            <div class="fm-row-2">
+                <div class="fm-field">
+                    <label asp-for="Passenger.PhoneNumber" class="fm-label"></label>
+                    <input asp-for="Passenger.PhoneNumber" class="fm-input fm-input-mono" placeholder="e.g. +359888123456" />
+                    <span asp-validation-for="Passenger.PhoneNumber" class="fm-error"></span>
+                </div>
+                <div class="fm-field">
+                    <label asp-for="Passenger.TicketClass" class="fm-label"></label>
+                    <select asp-for="Passenger.TicketClass" class="fm-select">
+                        <option value="" disabled selected>Select class</option>
+                        <option value="Economy">Economy</option>
+                        <option value="Business">Business</option>
+                    </select>
+                    <span asp-validation-for="Passenger.TicketClass" class="fm-error"></span>
+                </div>
+            </div>
+
+            <div class="fm-footer">
+                <a asp-page="Index" class="fm-back">Cancel</a>
+                <button type="submit" class="fm-btn-submit">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Create Passenger
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,334 @@
+﻿@page
+@model FlightManager.Pages_Flight.IndexModel
+@{
+    ViewData["Title"] = "Flight Manager";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+
+    .fm-page {
+        font-family: 'DM Sans', sans-serif;
+        padding: 1.5rem 0;
+    }
+
+    .fm-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.75rem;
+    }
+
+    .fm-title {
+        font-size: 22px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1a1a1a;
+    }
+
+    .fm-title svg {
+        opacity: .55;
+    }
+
+    .fm-btn-create {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        color: #374151;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background .15s;
+    }
+
+    .fm-btn-create:hover {
+        background: #f3f4f6;
+        text-decoration: none;
+        color: #374151;
+    }
+
+    .fm-stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 1.75rem;
+    }
+
+    .fm-stat {
+        background: #f9fafb;
+        border-radius: 8px;
+        padding: .85rem 1rem;
+    }
+
+    .fm-stat-label {
+        font-size: 11px;
+        color: #6b7280;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+
+    .fm-stat-val {
+        font-size: 22px;
+        font-weight: 500;
+        color: #111827;
+    }
+
+    .fm-table-wrap {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .fm-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .fm-table thead tr {
+        background: #f9fafb;
+    }
+
+    .fm-table thead th {
+        padding: 10px 14px;
+        text-align: left;
+        font-weight: 500;
+        font-size: 11px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+    }
+
+    .fm-table tbody tr {
+        border-bottom: 1px solid #f3f4f6;
+        transition: background .1s;
+    }
+
+    .fm-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .fm-table tbody tr:hover {
+        background: #f9fafb;
+    }
+
+    .fm-table tbody td {
+        padding: 11px 14px;
+        color: #111827;
+        vertical-align: middle;
+    }
+
+    .fm-route {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+    }
+
+    .fm-route-arrow {
+        color: #9ca3af;
+        font-size: 12px;
+    }
+
+    .fm-time {
+        font-family: 'DM Mono', monospace;
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .fm-aircraft-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 12px;
+        color: #4b5563;
+        white-space: nowrap;
+    }
+
+    .fm-seats {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .fm-pill {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .fm-pill-eco {
+        background: #E1F5EE;
+        color: #0F6E56;
+    }
+
+    .fm-pill-biz {
+        background: #EEEDFE;
+        color: #534AB7;
+    }
+
+    .fm-pilot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .fm-avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #EFF6FF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 500;
+        color: #1D4ED8;
+        flex-shrink: 0;
+        text-transform: uppercase;
+    }
+
+    .fm-actions {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .fm-act {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+        background: transparent;
+        color: #4b5563;
+        cursor: pointer;
+        font-family: 'DM Sans', sans-serif;
+        text-decoration: none;
+        display: inline-block;
+        transition: all .12s;
+        line-height: 1.4;
+    }
+
+    .fm-act:hover {
+        background: #f3f4f6;
+        color: #111827;
+        text-decoration: none;
+    }
+
+    .fm-act-del:hover {
+        background: #FCEBEB;
+        border-color: #F09595;
+        color: #A32D2D;
+        text-decoration: none;
+    }
+</style>
+
+<div class="fm-page">
+    <div class="fm-topbar">
+        <div class="fm-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            Flight Manager
+        </div>
+        <a asp-page="Create" class="fm-btn-create">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+            Create New
+        </a>
+    </div>
+
+    <div class="fm-stats-row">
+        <div class="fm-stat">
+            <div class="fm-stat-label">Total Flights</div>
+            <div class="fm-stat-val">@Model.Flight.Count</div>
+        </div>
+        <div class="fm-stat">
+            <div class="fm-stat-label">Economy Seats</div>
+            <div class="fm-stat-val">@Model.Flight.Sum(f => f.AvailableEconomySeats)</div>
+        </div>
+        <div class="fm-stat">
+            <div class="fm-stat-label">Business Seats</div>
+            <div class="fm-stat-val">@Model.Flight.Sum(f => f.AvailableBusinessSeats)</div>
+        </div>
+    </div>
+
+    <div class="fm-table-wrap">
+        <table class="fm-table">
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Aircraft</th>
+                    <th>Pilot</th>
+                    <th>Seats</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Flight)
+                {
+                    <tr>
+                        <td>
+                            <div class="fm-route">
+                                @item.DepartureLocation
+                                <span class="fm-route-arrow">→</span>
+                                @item.ArrivalLocation
+                            </div>
+                        </td>
+                        <td class="fm-time">@item.DepartureTime</td>
+                        <td class="fm-time">@item.ArrivalTime</td>
+                        <td>
+                            <span class="fm-aircraft-badge">
+                                @item.AircraftType · @item.AircraftId
+                            </span>
+                        </td>
+                        <td>
+                            <div class="fm-pilot">
+                                <div class="fm-avatar">
+                                    @(string.Concat(item.PilotName.Split(' ').Take(2).Select(w => w[0])))
+                                </div>
+                                @item.PilotName
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fm-seats">
+                                <span class="fm-pill fm-pill-eco">@item.AvailableEconomySeats eco</span>
+                                <span class="fm-pill fm-pill-biz">@item.AvailableBusinessSeats biz</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fm-actions">
+                                <a asp-page="./Edit" asp-route-id="@item.Id" class="fm-act">Edit</a>
+                                <a asp-page="./Details" asp-route-id="@item.Id" class="fm-act">Details</a>
+                                <a asp-page="./Delete" asp-route-id="@item.Id" class="fm-act fm-act-del">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

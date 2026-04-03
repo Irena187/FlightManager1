@@ -1,0 +1,269 @@
+﻿@page
+@model FlightManager.Pages_User.IndexModel
+
+@{
+    ViewData["Title"] = "User Manager";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+
+    .fm-page {
+        font-family: 'DM Sans', sans-serif;
+        padding: 1.5rem 0;
+    }
+
+    .fm-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.75rem;
+    }
+
+    .fm-title {
+        font-size: 22px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #1a1a1a;
+    }
+
+    .fm-btn-create {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        color: #374151;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background .15s;
+    }
+
+        .fm-btn-create:hover {
+            background: #f3f4f6;
+            text-decoration: none;
+            color: #374151;
+        }
+
+    .fm-stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 1.75rem;
+    }
+
+    .fm-stat {
+        background: #f9fafb;
+        border-radius: 8px;
+        padding: .85rem 1rem;
+    }
+
+    .fm-stat-label {
+        font-size: 11px;
+        color: #6b7280;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+
+    .fm-stat-val {
+        font-size: 22px;
+        font-weight: 500;
+        color: #111827;
+    }
+
+    .fm-table-wrap {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .fm-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+        .fm-table thead tr {
+            background: #f9fafb;
+        }
+
+        .fm-table thead th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 11px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .fm-table tbody tr {
+            border-bottom: 1px solid #f3f4f6;
+            transition: background .1s;
+        }
+
+            .fm-table tbody tr:hover {
+                background: #f9fafb;
+            }
+
+        .fm-table tbody td {
+            padding: 11px 14px;
+            color: #111827;
+            vertical-align: middle;
+        }
+
+    .fm-pilot {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .fm-avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #EFF6FF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 500;
+        color: #1D4ED8;
+        text-transform: uppercase;
+    }
+
+    .fm-time {
+        font-family: 'DM Mono', monospace;
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .fm-aircraft-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 3px 9px;
+        font-size: 12px;
+        color: #4b5563;
+    }
+
+    .fm-actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    .fm-act {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+        color: #4b5563;
+        text-decoration: none;
+    }
+
+        .fm-act:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+    .fm-act-del:hover {
+        background: #FCEBEB;
+        border-color: #F09595;
+        color: #A32D2D;
+    }
+</style>
+
+<div class="fm-page">
+    <div class="fm-topbar">
+        <div class="fm-title">
+            👤 User Manager
+        </div>
+
+        <a asp-page="Create" class="fm-btn-create">
+            + Create New
+        </a>
+    </div>
+
+    <div class="fm-stats-row">
+        <div class="fm-stat">
+            <div class="fm-stat-label">Total Users</div>
+            <div class="fm-stat-val">@Model.Users.Count</div>
+        </div>
+
+        <div class="fm-stat">
+            <div class="fm-stat-label">With Phone</div>
+            <div class="fm-stat-val">@Model.Users.Count(u => u.PhoneNumber != null)</div>
+        </div>
+
+        <div class="fm-stat">
+            <div class="fm-stat-label">With Address</div>
+            <div class="fm-stat-val">@Model.Users.Count(u => u.Address != null)</div>
+        </div>
+    </div>
+
+    <div class="fm-table-wrap">
+        <table class="fm-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>EGN</th>
+                    <th>Address</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.Users)
+                {
+                    <tr>
+                        <td>
+                            <div class="fm-pilot">
+                                <div class="fm-avatar">
+                                    @(item.FirstName != null && item.LastName != null
+                                                                    ? $"{item.FirstName[0]}{item.LastName[0]}"
+                                                                    : "?")
+                            </div>
+                            @item.FirstName @item.LastName
+                        </div>
+                    </td>
+
+                        <td class="fm-time">@item.Email</td>
+                        <td class="fm-time">@item.PhoneNumber</td>
+
+                        <td>
+                            <span class="fm-aircraft-badge">
+                                @item.NationalId
+                            </span>
+                        </td>
+
+                        <td>@(item.Address ?? "—")</td>
+
+                        <td>
+                            <div class="fm-actions">
+                                <a asp-page="./Edit" asp-route-id="@item.Id" class="fm-act">Edit</a>
+                                <a asp-page="./Details" asp-route-id="@item.Id" class="fm-act">Details</a>
+                                <a asp-page="./Delete" asp-route-id="@item.Id" class="fm-act fm-act-del">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                                }
+            </tbody>
+        </table>
+    </div>
+</div>
